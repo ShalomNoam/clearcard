@@ -2,15 +2,13 @@
   const MAX_TURNS = 8; // total alternating messages (4 rounds), persona speaks first, bot always gets the last word
 
   /* ---------- LANGUAGE ---------- */
-  // The demo runs independently of the landing page. Choice persists under
-  // 'clearcard_lang'. Switching languages wipes the current simulation
+  // The demo runs independently of the landing page. It always opens in
+  // Hebrew; the choice is not persisted between visits. Switching languages wipes the current simulation
   // (you can't mix languages mid-conversation) and re-renders everything —
   // UI, persona copy, and the actual system prompts the bot / personas /
   // judge run on, so the AI conversation itself switches language too.
-  let LANG = (function () {
-    try { return localStorage.getItem("clearcard_lang") === "en" ? "en" : "he"; }
-    catch (e) { return "he"; }
-  })();
+  // Always open in Hebrew; the EN switch applies to the current visit only.
+  let LANG = "he";
 
   // Resolve a possibly-bilingual value ({he,en}) for the current language.
   function L(v) {
@@ -852,7 +850,6 @@ Return valid JSON only, with no extra text and no Markdown, in exactly this stru
     l = (l === "en") ? "en" : "he";
     if (l === LANG) return;
     LANG = l;
-    try { localStorage.setItem("clearcard_lang", l); } catch (e) {}
 
     // A conversation can't span two languages - wipe everything.
     manualHistory = [];
@@ -885,10 +882,6 @@ Return valid JSON only, with no extra text and no Markdown, in exactly this stru
   autoRunBtn.textContent = t("runSim");
   renderPersonaPicker();
   setMode("auto");
-
-  // Reveal content the head-cloak hid to prevent a Hebrew flash for EN visitors.
-  const i18nCloak = document.getElementById("i18n-cloak");
-  if (i18nCloak && i18nCloak.parentNode) i18nCloak.parentNode.removeChild(i18nCloak);
 
   if (langThumbEl) {
     requestAnimationFrame(() => { langThumbEl.style.transition = ""; });
