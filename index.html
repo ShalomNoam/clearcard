@@ -107,7 +107,11 @@
     letter-spacing:-.02em;
     line-height:1.1;
     color:var(--text);
+    /* Latin wordmark: keep LTR so the per-letter intro split isn't reordered by the RTL page */
+    direction:ltr;
+    unicode-bidi:isolate;
   }
+  [dir="rtl"] .brand-text h1{text-align:right;}
   .brand-text p{margin:4px 0 0;font-size:13px;color:var(--text-dim);}
 
 
